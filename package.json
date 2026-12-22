@@ -1,0 +1,47 @@
+{
+  "name": "dsh-dafeiyu",
+  "version": "0.1.0",
+  "description": "大肥鱼的处境层：每轮说话前先算她此刻几点、在干什么、什么心情、跟你是啥关系，把这几行拼进上下文。只给处境，不给人设——人设归你自己的角色设定，换哪条鱼都能用。",
+  "license": "MIT",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "py",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "cordis",
+    "emotion",
+    "persona",
+    "大肥鱼"
+  ],
+  "engines": {
+    "node": ">=20.3.0"
+  },
+  "author": "lcy-xx",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lcy-xx/dsh-dafeiyu.git"
+  },
+  "homepage": "https://github.com/lcy-xx/dsh-dafeiyu#readme",
+  "bugs": {
+    "url": "https://github.com/lcy-xx/dsh-dafeiyu/issues"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "compatibility": {
+      "note": "纯 JavaScript 外壳 + Python 3 内核；Python 侧从 py/ 目录以 python -m core.dsh_scene 方式调用。"
+    }
+  }
+}

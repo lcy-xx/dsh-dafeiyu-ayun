@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.db
+*.db.bak
+*.log
+.build/
+.vscode/
+.DS_Store
