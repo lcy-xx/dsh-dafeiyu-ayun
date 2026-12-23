@@ -30,11 +30,11 @@
   "author": "lcy-xx",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lcy-xx/dsh-dafeiyu.git"
+    "url": "git+https://github.com/lcy-xx/dsh-dafeiyu-ayun.git"
   },
-  "homepage": "https://github.com/lcy-xx/dsh-dafeiyu#readme",
+  "homepage": "https://github.com/lcy-xx/dsh-dafeiyu-ayun#readme",
   "bugs": {
-    "url": "https://github.com/lcy-xx/dsh-dafeiyu/issues"
+    "url": "https://github.com/lcy-xx/dsh-dafeiyu-ayun/issues"
   },
   "dsh": {
     "bundle": {
