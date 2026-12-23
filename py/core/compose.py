@@ -121,9 +121,18 @@ WANT = {
 
 
 def other(r: dict) -> str:
-    """对方这一句是什么性质。说的是他在干什么，不是她该怎么答。"""
+    """对方这一句是什么性质。说的是他在干什么，不是她该怎么答。
+
+    「闲聊」是没匹配上任何词时的兜底，不是真判出来的。兜底的这一条不能往下给：
+    给了她就当成「他没什么事」，对方真要问事也照着闲聊应付，反而更不沾边。
+    判不出来就不说——不知道就不张嘴，这本身就是她该有的样子。
+    """
     bits = []
-    want = WANT_SUB.get(r.get("subtype") or "") or WANT.get(r.get("intent"))
+    sub = r.get("subtype") or ""
+    intent = r.get("intent")
+    want = WANT_SUB.get(sub) or WANT.get(intent)
+    if want == WANT.get("闲聊"):
+        want = None
     if want:
         bits.append(want)
     cons = r.get("constraints") or {}

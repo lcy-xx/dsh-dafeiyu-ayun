@@ -29,11 +29,16 @@ from .compose import free
 
 
 def _lite(text: str) -> str:
-    """只留真会改她说话的四行。
+    """只留真会改她说话的那几行。
 
     完整版把她这会儿的处境念了二百多字——心情、关系、好恶、白话档、忌口清单全在。
     可人开口前不会先读一份说明书；念得越全，她越像在照单执行。
-    lite 只给：几点、在干嘛、心情、跟他的关系、她心里怎么看他。
+
+    留的：几点、在干嘛、心情、跟他的关系、她心里怎么看他，以及他自己这一句是什么性质。
+
+    最后这条是后补的。原来砍掉它，她手里只有自己的状态、没有对方的状态，
+    于是只能照字面猜他在说什么，猜偏了就答非所问。这条说的是他在干嘛
+    （倒苦水／问事／逗你），不是她该怎么答，所以留着不算说明书。
     """
     keep = []
     for line in text.split("\n"):
@@ -41,7 +46,8 @@ def _lite(text: str) -> str:
         if not s:
             continue
         if (s.startswith("现在是") or s.startswith("心情：")
-                or s.startswith("跟他：") or s.startswith("这人在她心里：")):
+                or s.startswith("跟他：") or s.startswith("这人在她心里：")
+                or s.startswith("他这会儿：")):
             keep.append(s)
     return "\n".join(keep)
 
